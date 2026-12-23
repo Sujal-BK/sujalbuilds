@@ -1,0 +1,64 @@
+/* Interactive demo shell: dark presentation frame, scaled stage, scripted cursor, step list. */
+.demo {
+  --demo-bg: #0d1526;
+  --demo-line: #24304a;
+  --demo-muted: #a9b5cd;
+  --demo-accent: #8fb0ff;
+  display: grid;
+  gap: 14px;
+  padding: clamp(12px, 2.4vw, 26px);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 15% 0%, #1b2c52 0%, transparent 55%), var(--demo-bg);
+  color: #e8edf8;
+  box-shadow: 0 30px 70px #0d152638;
+}
+.demo-portrait {
+  --demo-bg: #17101f;
+  --demo-line: #33263f;
+  --demo-accent: #d3a9f2;
+  background: radial-gradient(ellipse at 85% 0%, #3b2252 0%, transparent 55%), var(--demo-bg);
+}
+.demo :focus-visible { outline-color: var(--demo-accent); }
+
+.demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.demo-tag { color: var(--demo-accent); font: 700 11px var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.demo-controls { display: flex; gap: 8px; }
+.demo-controls button { display: flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid var(--demo-line); border-radius: 99px; background: #ffffff0d; color: #fff; font: 750 13px var(--body); cursor: pointer; transition: background .2s, border-color .2s; }
+.demo-controls button:hover { background: #ffffff1c; border-color: #4a5b82; }
+.demo-controls button[aria-pressed="true"] { background: #fff; color: #0d1526; border-color: #fff; }
+
+.demo-frame { position: relative; width: 100%; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 22px 50px #00000045; }
+.demo-stage { position: absolute; top: 0; left: 0; transform-origin: top left; overflow: hidden; background: #fff; color: #111; line-height: 1.4; text-align: left; user-select: none; }
+.demo-stage button, .demo-stage select, .demo-stage textarea, .demo-stage input { font-family: inherit; }
+.demo-stage :focus-visible { outline-offset: 2px; }
+.demo-cursor { position: absolute; top: 0; left: 0; z-index: 60; width: 0; height: 0; pointer-events: none; transition: transform 1s cubic-bezier(.45, 0, .2, 1); }
+.demo-cursor svg { position: absolute; top: -3px; left: -5px; filter: drop-shadow(0 2px 3px #0000004d); }
+.demo-ripple { position: absolute; top: -18px; left: -18px; width: 36px; height: 36px; border-radius: 50%; background: #3b82f64d; border: 2px solid #3b82f6; animation: demo-click .55s ease-out forwards; }
+@keyframes demo-click { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+
+.demo-caption { display: grid; gap: 5px; min-height: 110px; padding: 4px 4px 0; }
+.demo-caption h3 { font-size: clamp(21px, 2.6vw, 28px); color: #fff; }
+.demo-caption p:not(.demo-tag) { max-width: 74ch; color: var(--demo-muted); font-size: 15px; }
+.demo-progress { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 8px; }
+.demo-progress span { height: 3px; border-radius: 3px; background: #ffffff1f; overflow: hidden; }
+.demo-progress i { display: block; height: 100%; background: var(--demo-accent); transform-origin: left; transition: transform .1s linear; }
+
+.demo-steps { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--demo-line); }
+.demo-steps li { border-bottom: 1px solid var(--demo-line); }
+.demo-steps button { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; width: 100%; padding: 13px 6px; border: 0; background: transparent; color: var(--demo-muted); font: 700 16px var(--display); text-align: left; cursor: pointer; transition: color .2s, background .2s; }
+.demo-steps button:hover, .demo-steps button[aria-current] { color: #fff; }
+.demo-steps button[aria-current] { background: #ffffff0a; }
+.demo-step-no { font-size: 12px; letter-spacing: .1em; color: var(--demo-accent); }
+.demo-step-label { color: var(--demo-muted); font: 500 12px ui-monospace, Consolas, monospace; }
+.demo-step-go { display: flex; align-items: center; gap: 5px; color: var(--demo-accent); font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; opacity: 0; transition: opacity .2s; }
+.demo-steps button:hover .demo-step-go, .demo-steps button:focus-visible .demo-step-go { opacity: 1; }
+.demo-source { padding: 0 4px; color: var(--demo-muted); font-size: 13px; }
+
+@media (max-width: 700px) {
+  .demo-caption { min-height: 150px; }
+  .demo-steps button { grid-template-columns: 30px minmax(0, 1fr); }
+  .demo-step-label, .demo-step-go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-cursor { transition: none; }
+}
