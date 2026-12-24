@@ -29,7 +29,7 @@ const CRUMBS: Record<RecruitState["view"], string[]> = {
   retention: ["Overview", "Compliance Center", "Retention"],
 };
 
-type ShellProps = { state: RecruitState; go: (view: RecruitState["view"]) => void; notice: (text: string) => void; children: ReactNode };
+type ShellProps = { state: RecruitState; go: (view: RecruitState["view"]) => void; notice: (text: string | null) => void; children: ReactNode };
 
 export function RecruitShell({ state, go, notice, children }: ShellProps) {
   const activeNav = state.view === "overview" ? "overview" : "compliance";
@@ -79,7 +79,7 @@ export function RecruitShell({ state, go, notice, children }: ShellProps) {
         </header>
         <div className="ur-body">{children}</div>
         {state.toast && (
-          <p className="ur-toast" role="status"><CheckCircle2 size={17} />{state.toast}<X size={14} /></p>
+          <p className="ur-toast" role="status"><CheckCircle2 size={17} />{state.toast}<button type="button" aria-label="Dismiss" onClick={() => notice(null)}><X size={16} /></button></p>
         )}
       </div>
     </div>

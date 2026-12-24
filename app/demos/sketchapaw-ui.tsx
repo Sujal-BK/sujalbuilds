@@ -12,7 +12,7 @@ function Stars({ size }: { size: number }) {
 }
 
 export function PawHeader({ update }: Pick<Props, "update">) {
-  const to = (view: PawState["view"]) => update({ view, ...(view === "builder" ? { builderStep: 1 as const } : {}) });
+  const to = (view: PawState["view"]) => update({ view, ...(view === "builder" ? { builderStep: 1 as const, generation: "idle" as const } : {}) });
   return (
     <>
       <p className="pw-promo"><b>NEW</b> Enjoy <em>15%</em> Off Your First Print Order + <em>FREE SHIPPING!</em><X size={14} /></p>
@@ -48,7 +48,7 @@ export function LandingPage({ update }: Props) {
         <p className="pw-pill"><PawPrint size={14} /> CUSTOM PET PORTRAITS FROM $29.99</p>
         <h2>Create Your Pet&apos;s<br /><em>Masterpiece in Minutes</em></h2>
         <p className="pw-sub">Upload your favorite pet photo and get a frame-worthy portrait preview</p>
-        <button type="button" className="pw-cta" data-t="upload-cta" onClick={() => update({ view: "builder", builderStep: 1 })}>Upload Photo - Free Preview <ArrowRight size={18} /></button>
+        <button type="button" className="pw-cta" data-t="upload-cta" onClick={() => update({ view: "builder", builderStep: 1, generation: "idle" })}>Upload Photo - Free Preview <ArrowRight size={18} /></button>
         <p className="pw-rating">
           <span className="pw-avatars">{AVATARS.map((name) => <Image unoptimized key={name} src={`/sketchapaw/avatar-${name}.webp`} alt="" width={34} height={34} />)}</span>
           <Stars size={14} /> Rated 4.9 by 100+ happy pet parents
@@ -91,7 +91,7 @@ export function StylesPage({ state, update }: Props) {
             </button>
           ))}
         </div>
-        <button type="button" className="pw-cta pw-cta-small" data-t="create-cta" onClick={() => update({ view: "builder", builderStep: 1 })}>Create Portrait <ArrowRight size={16} /></button>
+        <button type="button" className="pw-cta pw-cta-small" data-t="create-cta" onClick={() => update({ view: "builder", builderStep: 1, generation: "idle" })}>Create Portrait <ArrowRight size={16} /></button>
       </div>
       <Floaters />
     </div>

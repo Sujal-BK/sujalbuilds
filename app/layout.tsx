@@ -7,6 +7,9 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "./globals.css";
 import "./interactive.css";
+import "./transitions.css";
+import { ScrollReveals } from "./scroll-reveals";
+import { PageCurtain } from "./page-curtain";
 import "./demos/demo.css";
 import "./demos/urecruits.css";
 import "./demos/sketchapaw.css";
@@ -30,8 +33,12 @@ export const viewport: Viewport = { themeColor: THEME_COLOR };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        <PageCurtain />
+        {children}
+        <ScrollReveals />
+      </body>
     </html>
   );
 }

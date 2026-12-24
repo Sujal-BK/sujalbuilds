@@ -7,7 +7,7 @@ export type RecruitState = {
   hover: string | null;
   openAppeal: number | null;
   reply: string;
-  answered: readonly number[];
+  replies: Readonly<Partial<Record<number, string>>>;
   retention: Readonly<Record<string, number>>;
   saved: boolean;
   toast: string | null;
@@ -30,7 +30,7 @@ const initial: RecruitState = {
   hover: null,
   openAppeal: null,
   reply: "",
-  answered: [],
+  replies: {},
   retention: initialRetention,
   saved: false,
   toast: null,
@@ -82,7 +82,7 @@ export const recruitScript: DemoScript<RecruitState> = {
         { t: 0.22, cursor: "[data-t=reply-box]" },
         ...typeReply,
         { t: 0.8, cursor: "[data-t=send-reply]" },
-        { t: 0.9, click: true, set: { answered: [1], toast: "Reply sent. Appeal marked as answered." } },
+        { t: 0.9, click: true, set: { replies: { 1: APPEAL_REPLY }, toast: "Reply sent. Appeal marked as answered." } },
       ],
     },
     {

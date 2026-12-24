@@ -4,4 +4,4 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (productionHost ? `ht
 export const SITE_NAME = "Sujal Kachhadiya";
 export const SITE_TITLE = "Sujal Kachhadiya | Full-Stack Software Engineer in Ahmedabad";
 export const SITE_DESCRIPTION = "Full-stack software engineer at Bitontree in Ahmedabad. See my work on uRecruits and SketchApaw, from a recruiting compliance system to AI-powered custom portraits.";
-export const THEME_COLOR = "#f7f8fc";
+export const THEME_COLOR = "#767c82";

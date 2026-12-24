@@ -1,5 +1,5 @@
 /* SketchApaw storefront, rebuilt at 1280x720 with the site's own images and fonts. */
-.pw { --pw-purple: #9d6bc4; --pw-deep: #7d4aae; --pw-ink: #1a1320; --pw-muted: #6b6573; --pw-bg: #faf8fc; --pw-line: #e9e3ef; position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--pw-bg); color: var(--pw-ink); font-family: "Poppins", var(--body); }
+.pw { --pw-purple: #8045ab; --pw-deep: #7d4aae; --pw-ink: #1a1320; --pw-muted: #6b6573; --pw-bg: #faf8fc; --pw-line: #e9e3ef; position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--pw-bg); color: var(--pw-ink); font-family: "Poppins", var(--body); }
 .pw button { cursor: pointer; font-family: inherit; }
 .pw em { font-style: normal; color: var(--pw-purple); }
 .pw h2, .pw h3 { font-family: "Playfair Display Variable", Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
@@ -21,7 +21,6 @@
 .pw-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 38px; border: 0; border-radius: 6px; background: var(--pw-purple); color: #fff; font: 500 18px "Poppins", sans-serif; box-shadow: 0 12px 26px #9d6bc447; }
 .pw-cta-small { padding: 13px 28px; font-size: 16px; }
 .pw-cta:disabled { opacity: .45; cursor: default; }
-.pw-cta-static { width: 100%; box-shadow: none; }
 
 .pw-offer { position: absolute; left: 22px; bottom: 22px; z-index: 4; display: flex; align-items: center; gap: 12px; margin: 0; padding: 9px 16px 9px 10px; border-radius: 99px; background: #fff; box-shadow: 0 10px 28px #2a1b4a2e; color: var(--pw-purple); }
 .pw-offer i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--pw-purple); color: #fff; font: 700 15px "Poppins", sans-serif; font-style: normal; }
@@ -38,8 +37,8 @@
 .pw-landing h2 { font-size: 70px; line-height: 1.14; }
 .pw-rating { display: flex; align-items: center; gap: 10px; margin: 0; color: #4a4552; font-size: 14px; }
 .pw-avatars { display: flex; }
-.pw-avatars img { width: 34px; height: 34px; margin-right: -8px; border: 2px solid #fff; border-radius: 50%; object-fit: cover; }
-.pw-avatars { margin-right: 8px; }
+.pw-avatars img { width: 34px; height: 34px;  border: 2px solid #fff; border-radius: 50%; object-fit: cover; }
+.pw-avatars img + img { margin-left: -8px; }
 .pw-hero-art { position: relative; justify-self: end; width: 475px; height: 520px; margin: 0; }
 .pw-hero-art img { object-fit: cover; border-radius: 6px; }
 .pw-hero-art figcaption { position: absolute; top: 20px; left: -28px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 6px; background: #fff; box-shadow: 0 8px 22px #2a1b4a24; font-size: 14px; font-weight: 600; }
@@ -66,7 +65,7 @@
 .pw-builder h2 { font-size: 46px; line-height: 1.15; }
 .pw-builder .pw-sub { max-width: 560px; }
 .pw-kinds { display: flex; gap: 4px; padding: 5px; border-radius: 12px; background: #f1e9f8; }
-.pw-kinds button { padding: 10px 22px; border: 0; border-radius: 9px; background: transparent; color: #8a7e96; font: 500 15px "Poppins", sans-serif; transition: background .2s, color .2s; }
+.pw-kinds button { padding: 10px 22px; border: 0; border-radius: 9px; background: transparent; color: #695875; font: 500 15px "Poppins", sans-serif; transition: background .2s, color .2s; }
 .pw-kinds .is-on { background: #fff; color: var(--pw-purple); box-shadow: 0 2px 8px #2a1b4a1a; }
 .pw-drop { position: relative; display: grid; place-content: center; justify-items: center; gap: 4px; width: 100%; max-width: 760px; height: 230px; border: 2px dashed #d9c8ea; border-radius: 14px; background: #f8f3fc; color: var(--pw-muted); overflow: hidden; }
 .pw-drop i { display: grid; place-items: center; width: 70px; height: 70px; margin-bottom: 6px; border-radius: 50%; background: #fff; color: var(--pw-purple); }

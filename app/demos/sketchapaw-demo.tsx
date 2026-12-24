@@ -33,7 +33,10 @@ export function SketchapawDemo() {
       theme="portrait"
       label="Interactive SketchApaw storefront demo"
       source="The SketchApaw storefront rebuilt with its own images. The portrait is a sample puppy, the add-on prices are samples, and nothing is uploaded or ordered."
-      render={(state, update) => <Stage state={state} update={update} />}
+      render={(state, update, controlling) => {
+        const finishPreview = controlling && state.generation === "working";
+        return <Stage state={finishPreview ? { ...state, generation: "done" } : state} update={update} />;
+      }}
     />
   );
 }

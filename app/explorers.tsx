@@ -30,7 +30,7 @@ export function ToolkitExplorer() {
           );
         })}
       </fieldset>
-      <article className="stack-panel" aria-live="polite">
+      <article key={active.title} className="stack-panel" aria-live="polite">
         <ActiveIcon size={30} />
         <h3>{active.title}</h3>
         <p>{examples[selected]}</p>

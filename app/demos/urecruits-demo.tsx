@@ -14,8 +14,8 @@ const SCREENS = {
 
 function Stage({ state, update }: { state: RecruitState; update: (patch: Partial<RecruitState>) => void }) {
   const Screen = SCREENS[state.view];
-  const notice = (toast: string) => update({ toast });
-  const go = (view: RecruitState["view"]) => update({ view, hover: null, toast: null });
+  const notice = (toast: string | null) => update({ toast });
+  const go = (view: RecruitState["view"]) => update({ view, hover: null, toast: null, openAppeal: null, reply: "" });
   return (
     <RecruitShell state={state} go={go} notice={notice}>
       <Screen state={state} update={update} notice={notice} />

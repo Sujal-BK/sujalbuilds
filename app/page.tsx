@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, AudioLines, Code2, Layers3, Mail, MapPin, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, AudioLines, Mail, MapPin, Play } from "lucide-react";
+import { PageLink } from "./page-link";
 import { HeroPortrait } from "./hero-portrait";
 import { NewTabLink } from "./new-tab-link";
 import { ReadingProgress, ToolkitExplorer } from "./explorers";
@@ -11,15 +12,9 @@ import { VoiceDemo } from "./voice-demo";
 export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
 const ROLES: Record<(typeof projects)[number]["slug"], string> = {
-  urecruits: "Compliance system, job-post language screening, AI egress wrapper, and performance optimization",
+  urecruits: "API performance, hiring compliance and AI safeguards",
   sketchapaw: "Hydrogen storefront, AI previews, and cart pricing",
 };
-
-const heroFacts = [
-  { label: "Now", value: "Software Engineer, Bitontree" },
-  { label: "Building", value: "Hiring workflows and AI commerce" },
-  { label: "Based in", value: "Ahmedabad, India" },
-];
 
 export default function Home() {
   return (
@@ -28,7 +23,7 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="shell header-inner">
-          <a className="brand" href="#top" aria-label="Sujal Kachhadiya, home"><span className="brand-icon"><Code2 size={21} /></span> Sujal K.</a>
+          <a className="brand" href="#top" aria-label="Sujal Kachhadiya, home"><span className="brand-icon">©</span> Sujal Kachhadiya</a>
           <nav aria-label="Main navigation">
             <a href="#work">Work</a>
             <a href="#voice">Voice</a>
@@ -41,34 +36,22 @@ export default function Home() {
       </header>
 
       <main id="main">
-        <section id="top" className="hero shell" aria-labelledby="intro">
-          <div className="hero-copy">
-            <p className="eyebrow hero-role"><span className="status-dot" /> Full-stack software engineer</p>
-            <h1 id="intro">Sujal<br /><span>Kachhadiya<span className="period">.</span></span></h1>
-            <p className="intro">I build web products from the interface to the infrastructure beneath it. At Bitontree, I built the compliance system for a recruiting platform and optimized the APIs, micro-frontends, and queries behind it.</p>
-            <div className="hero-actions">
-              <a className="button primary" href="#work">See the work <ArrowDownRight size={19} /></a>
-              <a className="button secondary" href="#voice"><AudioLines size={18} /> Try the voice demo</a>
-            </div>
-            <dl className="hero-facts">
-              {heroFacts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-            </dl>
-          </div>
-          <HeroPortrait />
-        </section>
+        <HeroPortrait />
 
         <section id="work" className="work-section">
           <div className="shell section-content">
-            <p className="eyebrow"><Layers3 size={16} /> My work</p>
-            <h2>Two products, <br className="wide-break" />shown working<span className="period">.</span></h2>
-            <p className="section-lead">Each case study opens with an interactive demo of the real interface, followed by what I built and the decisions that shaped it.</p>
+            <div className="work-intro">
+              <p>I build hiring tools at Bitontree and AI-powered storefronts that turn pet photos into art.</p>
+              <a className="voice-link" href="#voice"><AudioLines size={25} /> Voice demo</a>
+            </div>
+            <h2>Selected work</h2>
             <div className="project-grid">
               {projects.map((project) => (
                 <article className="project-card" key={project.slug} data-project={project.slug}>
-                  <NewTabLink className="project-cover-link" href={`/projects/${project.slug}#demo`} aria-label={`Try the ${project.name} interactive demo`}>
-                    <ProjectCover slug={project.slug} />
-                    <span className="cover-play"><Play size={15} /> Interactive demo</span>
-                  </NewTabLink>
+                  <PageLink className="project-cover-link" href={`/projects/${project.slug}#demo`}>
+                    <div className="cover-preview" aria-hidden="true"><ProjectCover slug={project.slug} /></div>
+                    <span className="cover-play"><Play size={15} /> Interactive demo<span className="sr-only"> for {project.name}</span></span>
+                  </PageLink>
                   <div className="project-copy">
                     <p className="eyebrow">{project.category}</p>
                     <h3>{project.name}</h3>
@@ -79,8 +62,8 @@ export default function Home() {
                     </ul>
                     <p className="project-role"><strong>What I worked on</strong>{ROLES[project.slug]}</p>
                     <div className="project-links">
-                      <NewTabLink className="text-link text-link-solid" href={`/projects/${project.slug}#demo`}>Try the demo<span className="sr-only"> for {project.name}</span> <ArrowRight size={16} /></NewTabLink>
-                      <NewTabLink className="text-link" href={`/projects/${project.slug}`}>Case study<span className="sr-only"> for {project.name}</span></NewTabLink>
+                      <PageLink className="text-link text-link-solid" href={`/projects/${project.slug}#demo`}>Try the demo<span className="sr-only"> for {project.name}</span> <ArrowRight size={16} /></PageLink>
+                      <PageLink className="text-link" href={`/projects/${project.slug}`}>Case study<span className="sr-only"> for {project.name}</span></PageLink>
                       <NewTabLink className="text-link" href={project.url}>Visit site<span className="sr-only"> for {project.name}</span> <ArrowUpRight size={15} /></NewTabLink>
                     </div>
                   </div>
@@ -106,7 +89,7 @@ export default function Home() {
             <article>
               <p className="eyebrow">Jan 2026 – present</p>
               <h3>Software Engineer <span>· Bitontree</span></h3>
-              <p>Built the compliance system for a recruiting platform, and optimized its APIs, micro-frontends, and database queries.</p>
+              <p>I built compliance tools for uRecruits and optimized API responses across the platform.</p>
             </article>
             <article>
               <p className="eyebrow">2022 – 2026</p>
@@ -125,20 +108,22 @@ export default function Home() {
         </section>
       </main>
 
-      <footer id="contact" className="shell section-content contact-section">
-        <div className="contact-content">
-          <div>
-            <p className="eyebrow"><Mail size={16} /> Contact</p>
-            <h2>Let’s talk<span className="period">.</span></h2>
-            <p className="section-lead">Have a project, a role, or a question? Email is the quickest way to reach me.</p>
-            <a className="email-link" href={`mailto:${profiles.email}`}>{profiles.email}</a>
+      <footer id="contact" className="contact-section">
+        <div className="shell section-content">
+          <div className="contact-content">
+            <div>
+              <p className="eyebrow"><Mail size={16} /> Contact</p>
+              <h2>Let’s talk<span className="period">.</span></h2>
+              <p className="section-lead">Have a project, a role, or a question? Email is the quickest way to reach me.</p>
+              <a className="email-link" href={`mailto:${profiles.email}`}>{profiles.email}</a>
+            </div>
+            <div className="socials">
+              <NewTabLink className="button secondary" href={profiles.github}>GitHub <ArrowUpRight size={16} /></NewTabLink>
+              <NewTabLink className="button secondary" href={profiles.linkedin}>LinkedIn <ArrowUpRight size={16} /></NewTabLink>
+            </div>
           </div>
-          <div className="socials">
-            <NewTabLink className="button secondary" href={profiles.github}>GitHub <ArrowUpRight size={16} /></NewTabLink>
-            <NewTabLink className="button secondary" href={profiles.linkedin}>LinkedIn <ArrowUpRight size={16} /></NewTabLink>
-          </div>
+          <div className="footer-line"><span><MapPin size={13} /> Sujal Kachhadiya · Ahmedabad, India</span><a href="#top">Back to top ↑</a></div>
         </div>
-        <div className="footer-line"><span><MapPin size={13} /> Sujal Kachhadiya · Ahmedabad, India</span><a href="#top">Back to top ↑</a></div>
       </footer>
     </>
   );

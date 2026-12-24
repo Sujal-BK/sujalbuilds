@@ -2,7 +2,6 @@ export type ProjectSlug = "urecruits" | "sketchapaw";
 
 type CaseStudy = {
   role: string;
-  context: string;
   focus: string;
   goal: string;
   challenge: string;
@@ -13,35 +12,27 @@ type CaseStudy = {
 export const caseStudies: Record<ProjectSlug, CaseStudy> = {
   urecruits: {
     role: "Full-stack engineer at Bitontree",
-    context: "Product team, Bitontree",
-    focus: "Compliance system, language screening, AI egress wrapper, optimization",
-    goal: "Give hiring teams a compliance system they can work inside, with safeguards on what gets posted and what AI sees, on a platform that stays fast as it grows.",
-    challenge:
-      "Hiring decisions have to be reviewable, disputable, and kept on a clear schedule. That compliance work spans many areas, from decision history and appeals to candidate notices and retention. Job postings need checking before they go out, AI features need a controlled way to reach outside services, and all of it still has to feel quick for recruiters using the platform every day.",
-    outcome:
-      "Compliance has a home inside the product instead of living in side processes. Language is screened when a job is posted, outbound AI calls go through one wrapper, and the screens, APIs, and queries behind it were tuned so the work stays responsive.",
+    focus: "API performance, hiring compliance and AI safeguards",
+    goal: "Make everyday hiring tasks faster and give recruiters a clear record of each decision.",
+    challenge: "Hiring teams need to move quickly while keeping candidates informed and giving them a way to question decisions.",
+    outcome: "Recruiters can review hiring decisions and manage appeals in one place. Candidates can follow updates throughout the process.",
     decisions: [
       {
-        title: "Make compliance a workflow, not a checklist",
-        body: "Appeals, retention, decision history, and candidate notices are real screens with records and actions inside the product, so each compliance task leaves a trace the team can work from.",
+        title: "Improve responsiveness",
+        body: "I optimized API responses, database queries and frontend performance to help recruiters move between screens faster.",
       },
       {
-        title: "Screen language at job post",
-        body: "Language is checked at the moment a job is posted, before the posting reaches candidates, so problems are caught at the source instead of after publication.",
+        title: "Make decisions easier to review",
+        body: "I brought decision history, notices and appeals into the recruiting workflow.",
       },
       {
-        title: "Wrap every outbound AI call",
-        body: "An AI egress wrapper gives outbound AI calls a single controlled path, so what leaves the platform for an AI provider is handled in one place instead of in each feature.",
-      },
-      {
-        title: "Optimize the whole path",
-        body: "A slow screen can be slow in the browser, in the API, or in the database. I optimized the micro-frontend, the API layer, and the queries behind them rather than tuning only one.",
+        title: "Build in safeguards",
+        body: "I added language checks for job postings and controls over data shared with AI providers.",
       },
     ],
   },
   sketchapaw: {
-    role: "Developer of the storefront and purchase flow",
-    context: "Headless Shopify storefront",
+    role: "Storefront developer",
     focus: "AI previews, cart pricing, order review",
     goal: "Let customers see their portrait and verify the price before they pay.",
     challenge:
@@ -51,15 +42,15 @@ export const caseStudies: Record<ProjectSlug, CaseStudy> = {
     decisions: [
       {
         title: "Preview first, pay second",
-        body: "Customers review a watermarked preview before buying. The clean, full-resolution artwork is unlocked only once the order is paid, so the preview can be generous without giving the product away.",
+        body: "I connected OpenAI image generation to the storefront so customers can review a watermarked preview and refine it before buying. Payment unlocks the full-resolution artwork.",
       },
       {
         title: "Meter every generation",
-        body: "Image generation is counted against a daily quota for each guest or signed-in customer, with one free revision. Retrying stays useful for customers without turning the API into an open tap.",
+        body: "I added a daily limit for guests and signed-in customers to control generation costs. Each customer gets one free revision.",
       },
       {
         title: "Price add-ons in the cart itself",
-        body: "Format, frame, and background options become part of the Shopify cart, so the total a customer reviews is the total checkout charges. A QA queue lets a reviewer leave remarks or regenerate before fulfilment.",
+        body: "I linked portrait styles, frames and backgrounds to Shopify products. The cart shows the cost of each extra before checkout, and reviewers can request a new preview before fulfilment.",
       },
     ],
   },

@@ -86,7 +86,7 @@ export function useDemoEngine<S>(script: DemoScript<S>) {
     pause: () => setPlaying(false),
     /** Freezes the scripted playback so the visitor can use the interface themselves. */
     takeControl: () => {
-      setManual(auto.state);
+      setManual(current => current ?? auto.state);
       setPlaying(false);
     },
     update: (patch: Partial<S>) => {

@@ -23,22 +23,22 @@ export function BuilderPage({ state, update }: Props) {
   const ready = step === 1 ? state.uploaded : true;
   return (
     <div className="pw-builder">
-      <p className="pw-eyebrow">STEP {step} OF 5</p>
+      <p className="pw-eyebrow">STEP {step} OF {HEADINGS.length}</p>
       <h2>{heading.before}<em>{heading.accent}</em></h2>
       <p className="pw-sub">{heading.text}</p>
 
       {step === 1 && (
         <>
-          <div className="pw-kinds" role="tablist" aria-label="Photo type">
+          <div className="pw-kinds" role="group" aria-label="Photo type">
             {KINDS.map(({ id, label }) => (
-              <button type="button" role="tab" aria-selected={state.kind === id} key={id} data-t={`kind-${id}`} className={state.kind === id ? "is-on" : undefined} onClick={() => update({ kind: id })}>{label}</button>
+              <button type="button" aria-pressed={state.kind === id} key={id} data-t={`kind-${id}`} className={state.kind === id ? "is-on" : undefined} onClick={() => update({ kind: id })}>{label}</button>
             ))}
           </div>
           <button type="button" className={`pw-drop${state.uploaded ? " is-filled" : ""}`} data-t="dropzone" onClick={() => update({ uploaded: true })}>
             {state.uploaded ? (
               <><Image unoptimized src={ORIGINAL_IMAGE} alt="Sample photo of a puppy" fill sizes="240px" /><span><Check size={14} /> Photo added</span></>
             ) : (
-              <><i><PawPrint size={30} /></i><strong>Upload your pet’s photo</strong><small>drag &amp; drop your photo here or <u>browse to upload</u></small><small>JPG, JPEG or PNG · max 10MB</small></>
+              <><i><PawPrint size={30} /></i><strong>Use the sample puppy photo</strong><small>Select to continue without uploading a file.</small></>
             )}
           </button>
         </>
@@ -47,7 +47,7 @@ export function BuilderPage({ state, update }: Props) {
       {step === 2 && (
         <div className="pw-style-cards">
           {STYLES.map(({ id, label, image }) => (
-            <button type="button" key={id} data-t={`style-${id}`} className={state.style === id ? "is-on" : undefined} onClick={() => update({ style: id })}>
+            <button type="button" key={id} data-t={`style-${id}`} aria-pressed={state.style === id} className={state.style === id ? "is-on" : undefined} onClick={() => update({ style: id })}>
               <span><Image unoptimized src={image} alt={`${label} sample`} fill sizes="150px" /></span>{label}
             </button>
           ))}
@@ -84,7 +84,7 @@ function PreviewPanel({ state, update }: Props) {
         {state.generation === "done" ? (
           <button type="button" className="pw-cta pw-cta-small" data-t="add-to-cart" onClick={() => update({ view: "cart" })}>Add to cart</button>
         ) : (
-          <button type="button" className="pw-cta pw-cta-small" data-t="generate" disabled={state.generation === "working"} onClick={() => update({ generation: "working" })}>Generate preview</button>
+          <button type="button" className="pw-cta pw-cta-small" data-t="generate" disabled={state.generation === "working"} onClick={() => update({ generation: "done" })}>Generate preview</button>
         )}
       </div>
     </div>
@@ -124,7 +124,7 @@ export function CartPage({ state, update }: Props) {
           {state.rush && <p><span>Rush processing</span><b>{money(RUSH_PRICE)}</b></p>}
           <p className="pw-total" data-t="total"><span>Total</span><b>{money(total)}</b></p>
           <small>Shipping is calculated at checkout. Prices shown are sample prices for this demo.</small>
-          <span className="pw-cta pw-cta-small pw-cta-static">Checkout</span>
+          <small>Checkout is unavailable in this demo.</small>
         </aside>
       </div>
     </div>

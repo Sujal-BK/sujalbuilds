@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PageLink } from "../../page-link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { caseStudies } from "../../case-studies";
 import { projects } from "../../portfolio";
-import { ProjectCover } from "../../project-cover";
+import { CaseVisual } from "./case-visual";
+import "./case-study.css";
 import { NewTabLink } from "../../new-tab-link";
 import { SITE_NAME } from "../../site";
 import { ProjectStructuredData } from "../../structured-data";
@@ -39,69 +40,57 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const study = caseStudies[project.slug];
   const next = projects.find((entry) => entry.slug !== slug);
+  const recruiting = slug === "urecruits";
   const meta = [
-    { label: "Role", value: study.role },
-    { label: "Context", value: study.context },
+    { label: "My role", value: study.role },
     { label: "Focus", value: study.focus },
+    { label: "Technology", value: project.stack.join(" · ") },
   ];
 
   return (
-    <main className="shell case-study" data-project={project.slug}>
+    <main className="case-study" data-project={project.slug}>
       <ProjectStructuredData project={project} />
-      <Link className="text-link" href="/#work"><ArrowLeft size={16} /> My work</Link>
-
       <header className="case-hero">
-        <div>
-          <p className="eyebrow">{project.category}</p>
-          <h1>{project.name}<span className="period">.</span></h1>
-          <p className="project-headline">{project.headline}</p>
-          <p className="muted">{project.summary}</p>
-          <ul className="tags" aria-label="Technologies">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
-          <div className="case-actions">
-            <a className="button primary" href="#demo">Try the demo <ArrowDown size={16} /></a>
-            <NewTabLink className="button secondary" href={project.url}>Visit {project.name} <ArrowUpRight size={16} /></NewTabLink>
+        <div className="shell">
+          <div className="case-nav">
+            <PageLink href="/#work"><ArrowLeft size={18} /> My work</PageLink>
+            <NewTabLink href={project.url}>Visit {project.name} <ArrowUpRight size={17} /></NewTabLink>
           </div>
+          <div className="case-opening">
+            <div>
+              <p className="eyebrow">{project.category}</p>
+              <h1>{project.name}<span className="period">.</span></h1>
+              <p className="case-tagline">{project.headline}</p>
+              <a className="button primary" href="#demo">Try the demo <ArrowDown size={17} /></a>
+            </div>
+            <CaseVisual slug={project.slug} />
+          </div>
+          <dl className="case-meta">
+            {meta.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
         </div>
-        <ProjectCover slug={project.slug} />
       </header>
 
-      <dl className="case-meta">
-        {meta.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-      </dl>
-
-      <section className="case-story" aria-labelledby="challenge">
+      <section className="case-story shell" aria-labelledby="challenge">
         <div>
-          <p className="eyebrow">The goal</p>
-          <p className="case-goal">{study.goal}</p>
+          <p className="eyebrow">The brief</p>
+          <h2 id="challenge">{study.goal}</h2>
         </div>
-        <div>
-          <h2 id="challenge">The challenge</h2>
-          <p className="muted">{study.challenge}</p>
-        </div>
+        <div><p>{study.challenge}</p></div>
       </section>
 
-      <section id="demo" className="case-demo" aria-labelledby="demo-heading">
-        <p className="eyebrow">See it work</p>
-        <h2 id="demo-heading">The product, hands on<span className="period">.</span></h2>
-        <p className="section-lead">The real interface, rebuilt on sample data. It plays itself, so jump to any step or take control and click around.</p>
-        {project.slug === "urecruits" ? <UrecruitsDemo /> : <SketchapawDemo />}
-        <p className="case-disclaimer">
-          {project.slug === "urecruits"
-            ? "The demo uses sample data only and shows the compliance screens. Language screening, the AI egress wrapper, and the optimization work are not shown in the demo, so they are described below."
-            : "The demo is a rebuild of the storefront flow with sample photos and prices. The AI preview, watermarking, and cart pricing happen behind the scenes in the real app and are described in the decisions below."}
-        </p>
+      <section id="demo" className="case-demo shell" aria-labelledby="demo-heading">
+        <p className="eyebrow">Interactive demo</p>
+        <h2 id="demo-heading">{recruiting ? "Review a hiring decision" : "Create a pet portrait"}</h2>
+        <p className="section-lead">{recruiting
+          ? "Follow an appeal from the recruiter’s inbox to a reply, or take control and explore retention settings."
+          : "Choose a style, preview the artwork and see how add-ons change the cart total."}</p>
+        {recruiting ? <UrecruitsDemo /> : <SketchapawDemo />}
       </section>
 
-      <section className="case-built" aria-labelledby="built">
+      <section className="case-built shell" aria-labelledby="built">
+        <p className="eyebrow">Engineering decisions</p>
         <h2 id="built">What I built</h2>
-        <ol className="case-contributions">
-          {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
-        </ol>
-      </section>
-
-      <section aria-labelledby="decisions">
-        <p className="eyebrow">How it works</p>
-        <h2 id="decisions">Decisions that mattered<span className="period">.</span></h2>
         <div className="case-decisions">
           {study.decisions.map(({ title, body }, index) => (
             <article key={title}>
@@ -114,15 +103,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </section>
 
       <section className="case-outcome" aria-labelledby="outcome">
-        <p className="eyebrow">The result</p>
-        <h2 id="outcome">What it enables</h2>
-        <p>{study.outcome}</p>
+        <div className="shell">
+          <h2 id="outcome" className="eyebrow">The result</h2>
+          <p>{study.outcome}</p>
+          <NewTabLink className="text-link" href={project.url}>Visit {project.name} <ArrowUpRight size={18} /></NewTabLink>
+        </div>
       </section>
 
-      <footer className="case-footer">
-        <NewTabLink className="button primary" href={project.url}>Visit {project.name} <ArrowUpRight size={16} /></NewTabLink>
-        {next && <NewTabLink className="button secondary" href={`/projects/${next.slug}`}>Next: {next.name} <ArrowRight size={16} /></NewTabLink>}
-      </footer>
+      {next && <footer className="case-footer">
+        <PageLink className="shell" href={`/projects/${next.slug}`} aria-label={`Next: ${next.name}`}>
+          <span>Next project</span>
+          <strong>{next.name}</strong>
+          <ArrowRight strokeWidth={1.3} />
+        </PageLink>
+      </footer>}
     </main>
   );
 }

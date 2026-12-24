@@ -6,20 +6,23 @@ type Props = { state: RecruitState; update: (patch: Partial<RecruitState>) => vo
 const PIPELINE = [["Applied", 17], ["Screening", 11], ["Assessment", 6], ["Interview", 5], ["Offer", 3]] as const;
 const INTERVIEWS = [["DEC", "15", "Portfolio review", "Ari Patel · 10:00 AM"], ["DEC", "15", "Hiring manager interview", "Skyler Allen · 2:30 PM"], ["DEC", "16", "Technical interview", "Cameron Gray · 11:00 AM"]] as const;
 
-export function OverviewScreen({ update, notice }: Props) {
+const OPEN_APPEALS = [1, 2];
+
+export function OverviewScreen({ state, update, notice }: Props) {
+  const openCount = OPEN_APPEALS.filter(id => !state.replies[id]).length;
   const stats = [
     { id: "jobs", value: 4, label: "Open jobs", icon: Briefcase },
     { id: "candidates", value: 42, label: "Active candidates", icon: Users },
     { id: "interviews", value: 3, label: "Upcoming interviews", icon: CalendarDays },
     { id: "offers", value: 1, label: "Offers awaiting reply", icon: Check },
   ];
-  const attention: [string, number, string?][] = [["Jobs awaiting approval", 1], ["Screenings to evaluate", 1], ["Offers awaiting a reply", 1], ["New applicants to review", 17], ["Open appeals", 2, "appeals"]];
+  const attention: [string, number, string?][] = [["Jobs awaiting approval", 1], ["Screenings to evaluate", 1], ["Offers awaiting a reply", 1], ["New applicants to review", 17], ["Open appeals", openCount, "appeals"]];
   return (
     <>
       <div className="ur-head"><div><h2>Hiring overview</h2><p>See what needs you today.</p></div><button type="button" className="ur-primary" onClick={() => notice("Creating jobs isn’t part of this demo.")}><Plus size={16} /> Create job</button></div>
       <section className="ur-card ur-attention"><strong>Needs attention</strong>
         {attention.map(([label, count, view]) => (
-          <button type="button" key={label} data-t={view ? `attn-${view}` : undefined} onClick={() => (view ? update({ view: "appeals" }) : notice("That queue isn’t part of this demo."))}>
+          <button type="button" key={label} data-t={view ? `attn-${view}` : undefined} onClick={() => (view ? update({ view: "appeals", toast: null }) : notice("That queue isn’t part of this demo."))}>
             {label} <em>{count}</em> <ArrowRight size={13} />
           </button>
         ))}
@@ -46,7 +49,7 @@ export function OverviewScreen({ update, notice }: Props) {
 const AREAS = [
   { id: "insights", title: "Human Review Insights", text: "See how often people review or override AI-assisted hiring recommendations.", records: 3, icon: SearchCheck },
   { id: "history", title: "Decision History", text: "Look up past hiring decisions and who made them.", records: 3, icon: History },
-  { id: "appeals", title: "Appeals", text: "Answer candidates who dispute a decision. Open appeals need a reply.", records: 9, icon: Scale },
+  { id: "appeals", title: "Appeals", text: "Answer candidates who dispute a decision. Open appeals need a reply.", records: 4, icon: Scale },
   { id: "providers", title: "Service Providers", text: "List the vendors that handle candidate data for you.", records: 3, icon: Users2 },
   { id: "impact", title: "Impact Testing", text: "Check hiring results for unfair differences between groups.", records: 3, icon: BarChart3 },
   { id: "notices", title: "Candidate Notices", text: "Edit the notices candidates see when AI is used in hiring.", records: 0, icon: FileText },
@@ -85,8 +88,8 @@ const APPEALS = [
 
 export function AppealsScreen({ state, update }: Props) {
   const selected = APPEALS.find(({ id }) => id === state.openAppeal);
-  const statusOf = (id: number) => (id <= 2 && !state.answered.includes(id) ? "Open" : "Answered");
-  const answered = selected ? state.answered.includes(selected.id) || selected.id > 2 : false;
+  const statusOf = (id: number) => (OPEN_APPEALS.includes(id) && !state.replies[id] ? "Open" : "Answered");
+  const reply = selected && state.replies[selected.id];
   return (
     <>
       <div className="ur-head"><div><h2>Appeals</h2><p>Answer candidates who dispute a decision. Open appeals need a reply.</p></div></div>
@@ -104,13 +107,13 @@ export function AppealsScreen({ state, update }: Props) {
           <section className="ur-card ur-detail">
             <h3>{selected.who}</h3><small>{selected.role} · {selected.decision}</small>
             <blockquote>{selected.message}</blockquote>
-            {answered ? (
-              <p className="ur-answered"><Check size={15} /> {state.reply ? `You replied: “${state.reply}”` : "This appeal has been answered."}</p>
+            {statusOf(selected.id) === "Answered" ? (
+              <p className="ur-answered"><Check size={15} /> {reply ? `You replied: “${reply}”` : "This appeal has been answered."}</p>
             ) : (
               <>
                 <label htmlFor="ur-reply">Your reply</label>
                 <textarea id="ur-reply" data-t="reply-box" value={state.reply} placeholder="Write a reply to the candidate…" onChange={(event) => update({ reply: event.target.value })} />
-                <button type="button" className="ur-primary" data-t="send-reply" disabled={!state.reply.trim()} onClick={() => update({ answered: [...state.answered, selected.id], toast: "Reply sent. Appeal marked as answered." })}>Send reply</button>
+                <button type="button" className="ur-primary" data-t="send-reply" disabled={!state.reply.trim()} onClick={() => update({ replies: { ...state.replies, [selected.id]: state.reply.trim() }, toast: "Reply sent. Appeal marked as answered." })}>Send reply</button>
               </>
             )}
           </section>
