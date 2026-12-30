@@ -1,0 +1,64 @@
+name: Portfolio CI/CD
+
+on:
+  pull_request:
+    branches: [feat/portfolio-redesign]
+  push:
+    branches: [feat/portfolio-redesign]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 7
+      - run: npm run build
+      - name: Check the production homepage
+        run: |
+          ./node_modules/.bin/next start -H 127.0.0.1 -p 3000 &
+          trap 'kill "$!"' EXIT
+          curl --fail --retry 6 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/ -o "$RUNNER_TEMP/home.html"
+          grep -q 'Sujal Kachhadiya' "$RUNNER_TEMP/home.html"
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/portfolio-redesign'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    concurrency: portfolio-production
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install --global vercel@69.11.1
+      - name: Deploy verified revision to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          : "${VERCEL_TOKEN:?Missing VERCEL_TOKEN}" "${VERCEL_ORG_ID:?Missing VERCEL_ORG_ID}" "${VERCEL_PROJECT_ID:?Missing VERCEL_PROJECT_ID}"
+          vercel deploy --prod --yes --token="$VERCEL_TOKEN"
