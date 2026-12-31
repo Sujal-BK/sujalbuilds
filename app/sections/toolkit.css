@@ -1,0 +1,39 @@
+.stack-section { position:relative; z-index:1; padding-block:clamp(90px, 11vw, 170px) clamp(120px, 14vw, 220px); background:var(--cool); border-radius:0 0 44px 44px; }
+.layers { min-width:0; margin:clamp(34px, 5vw, 80px) 0 0; padding:0; border:0; }
+.layer { border-top:1px solid #bfc4cb; }
+.layer:last-child { border-bottom:1px solid #bfc4cb; }
+.layer label { position:relative; display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:clamp(16px, 1.8vw, 28px); color:#6b727b; cursor:pointer; transition:color .4s; }
+.layer input { position:absolute; opacity:0; }
+.layer label span { font-size:clamp(32px, 5.2vw, 84px); font-weight:500; line-height:1.08; letter-spacing:-.065em; transition:translate .6s var(--settle); }
+.layer label svg { width:clamp(28px, 3.4vw, 54px); height:auto; transition:rotate .7s var(--settle), scale .7s var(--settle); scale:.8; }
+.layer[data-open="true"] label { color:var(--ink); }
+.layer[data-open="true"] label svg { color:var(--accent); scale:1; }
+.layer label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:4px; }
+@media (hover:hover) {
+  .layer:not([data-open="true"]) label:hover { color:var(--ink); }
+  .layer:not([data-open="true"]) label:hover span { translate:14px 0; }
+}
+
+.layer-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .7s var(--sweep); }
+.layer[data-open="true"] .layer-panel { grid-template-rows:1fr; }
+.layer-panel > div { min-height:0; overflow:hidden; display:grid; grid-template-columns:1fr 1.35fr; gap:20px clamp(24px, 6vw, 100px); align-items:start; }
+.layer-panel p { max-width:36ch; padding-bottom:clamp(26px, 3vw, 46px); color:#444b55; font-size:17px; }
+.layer-panel ul { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0 0 clamp(26px, 3vw, 46px); list-style:none; }
+.layer-panel li { padding:11px 20px; border-radius:99px; background:#fff; font-size:clamp(15px, 1.25vw, 19px); font-weight:500; letter-spacing:-.02em; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .layer[data-open="true"] li { animation:tool-in .7s calc(.16s + var(--i) * 55ms) var(--settle) backwards; }
+  @supports (animation-timeline:view()) {
+    .stack-section { animation:round-off linear both; animation-timeline:view(); animation-range:exit 0% exit 75%; }
+  }
+}
+@keyframes tool-in { from { opacity:0; translate:0 34px; rotate:5deg; } }
+/* Leaving the light page: the edge starts curved over the footer and flattens as it lifts. */
+@keyframes round-off {
+  from { border-radius:0 0 50% 50% / 0 0 var(--curve) var(--curve); }
+  to { border-radius:0; }
+}
+@media (max-width:700px) {
+  .layer-panel > div { grid-template-columns:1fr; gap:0; }
+  .layer-panel p { padding-bottom:18px; }
+}

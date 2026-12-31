@@ -1,8 +1,12 @@
 "use client";
 
-import { AudioLines, Mic, Send, Square, Volume2 } from "lucide-react";
+import { Mic, Send, Square, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { Headline } from "./sections/headline";
+import { Magnetic } from "./sections/magnetic";
 import { matchVoiceAnswer, voiceAnswers } from "./voice-answers";
+import { Waveform, type VoiceMode } from "./waveform";
+import "./voice.css";
 
 type AnswerKey = keyof typeof voiceAnswers;
 
@@ -33,7 +37,7 @@ const welcome = "Ask about Sujal’s projects, experience, or toolkit. You can a
 export function VoiceDemo() {
   const [question, setQuestion] = useState("");
   const [exchange, setExchange] = useState<{ question: string; key: AnswerKey | null }>({ question: "", key: null });
-  const [mode, setMode] = useState<"idle" | "listening" | "speaking">("idle");
+  const [mode, setMode] = useState<VoiceMode>("idle");
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
   const [notice, setNotice] = useState("");
@@ -134,6 +138,8 @@ export function VoiceDemo() {
     void speak("tour");
   }
 
+  const touring = mode === "speaking" && exchange.key === "tour";
+
   return (
     <section id="voice" className="voice-section" aria-labelledby="voice-heading">
       <audio
@@ -147,17 +153,24 @@ export function VoiceDemo() {
         onPause={() => setMode((previous) => previous === "speaking" ? "idle" : previous)}
         onEnded={() => setMode("idle")}
       />
-      <div className="shell section-content voice-layout">
-        <div className="voice-intro">
-          <p className="eyebrow"><AudioLines size={17} /> INTERACTIVE DEMO</p>
-          <h2 id="voice-heading">Talk to my portfolio<span className="period">.</span></h2>
+      <div className="shell">
+        <Headline id="voice-heading" text="Talk to my portfolio" />
+      </div>
+      <div className="voice-band">
+        <Waveform audio={audio} mode={mode} progress={mode === "speaking" && duration > 0 ? elapsed / duration : 0} />
+        <Magnetic className="voice-play">
+          <button type="button" className="disc disc-accent" onClick={touring ? stop : playTour}>
+            <span>{touring ? <><Square size={18} fill="currentColor" /> Stop the tour</> : <><Volume2 size={24} /> Play guided tour</>}</span>
+          </button>
+        </Magnetic>
+      </div>
+      <div className="shell voice-layout">
+        <div className="voice-intro" data-reveal="rise">
           <p>Take a guided tour or ask about my work. The demo answers from my portfolio.</p>
-          <button type="button" className="button primary" onClick={playTour}><Volume2 size={17} /> Play guided tour</button>
           <small>Voice input uses your browser’s speech service.</small>
         </div>
-        <div className="voice-console" data-mode={mode}>
+        <div className="voice-console" data-reveal="rise">
           <div className="voice-console-bar">
-            <span className="voice-wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>
             <strong>Voice demo</strong>
             <span className="voice-status" role="status">{mode === "idle" ? "Ready" : mode === "listening" ? "Listening" : "Speaking"}</span>
           </div>

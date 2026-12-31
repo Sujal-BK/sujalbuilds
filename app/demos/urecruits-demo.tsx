@@ -12,7 +12,7 @@ const SCREENS = {
   retention: RetentionScreen,
 };
 
-function Stage({ state, update }: { state: RecruitState; update: (patch: Partial<RecruitState>) => void }) {
+export function RecruitScreen({ state, update }: { state: RecruitState; update: (patch: Partial<RecruitState>) => void }) {
   const Screen = SCREENS[state.view];
   const notice = (toast: string | null) => update({ toast });
   const go = (view: RecruitState["view"]) => update({ view, hover: null, toast: null, openAppeal: null, reply: "" });
@@ -30,7 +30,7 @@ export function UrecruitsDemo() {
       theme="recruiting"
       label="Interactive uRecruits compliance demo"
       source="The uRecruits interface rebuilt with sample data: a fictional company and made-up candidates. Nothing is sent anywhere."
-      render={(state, update) => <Stage state={state} update={update} />}
+      render={(state, update) => <RecruitScreen state={state} update={update} />}
     />
   );
 }
