@@ -1,0 +1,23 @@
+.statement-layout { display:grid; padding-block:clamp(90px, 13vw, 210px) clamp(70px, 9vw, 150px); }
+.statement { max-width:19ch; font-size:clamp(34px, 5.7vw, 92px); font-weight:500; line-height:1.13; letter-spacing:-.06em; }
+.statement-word { white-space:nowrap; }
+.statement-thumb { position:relative; display:inline-block; width:1.5em; height:.76em; margin-right:.16em; border-radius:99px; overflow:hidden; vertical-align:-.06em; background:#c9d6e6; }
+.statement-word:last-child .statement-thumb { background:#e0cdec; }
+.statement-thumb img { object-fit:cover; object-position:50% 14%; mix-blend-mode:multiply; }
+.statement-voice { justify-self:end; margin-top:-4vw; }
+
+/* Words ink in as the paragraph climbs the viewport, so reading and scrolling keep pace. */
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .statement { view-timeline:--statement block; }
+    .statement-word { animation:ink-in linear both; animation-timeline:--statement; animation-range:cover calc(12% + var(--i) * 2%) cover calc(22% + var(--i) * 2%); }
+    .statement-voice { animation:lag linear both; animation-timeline:view(); }
+  }
+}
+@keyframes ink-in { from { opacity:.14; } }
+@keyframes lag { from { transform:translateY(70px); } to { transform:translateY(-70px); } }
+
+@media (max-width:700px) {
+  .statement-layout { padding-block:84px 60px; }
+  .statement-voice { margin-top:28px; }
+}

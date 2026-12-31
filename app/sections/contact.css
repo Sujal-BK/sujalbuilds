@@ -1,0 +1,35 @@
+/* Closes the page the way the hero opens it: the same portrait with large type across it. */
+.contact-section { --accent:#a1b5ff; --muted:#c5c6ca; --line:#ffffff38; --fill:#334bde; position:relative; isolation:isolate; overflow:clip; margin-top:calc(var(--curve) * -1); padding-top:var(--curve); background:radial-gradient(ellipse 46% 62% at 68% 56%, #6b7177, #3a3d42 52%, #1c1d20 100%) #1c1d20; color:#fff; }
+.contact-section::after { content:""; position:absolute; z-index:-1; inset:auto 0 0; height:min(55%, 50vw); background:linear-gradient(transparent, #121316d9 78%); }
+.contact-portrait { position:absolute; z-index:-2; right:0; bottom:0; width:min(64vw, 100svh); aspect-ratio:960 / 877; }
+.contact-portrait img { object-fit:contain; object-position:bottom; }
+.contact-content { display:flex; flex-direction:column; min-height:100svh; padding-block:clamp(70px, 9vw, 130px) 28px; }
+.contact-details { order:-1; max-width:430px; margin-bottom:auto; }
+.contact-details > p { font-size:clamp(19px, 1.7vw, 26px); line-height:1.4; letter-spacing:-.03em; }
+.email-link { display:inline-block; margin-block:24px 26px; padding-bottom:4px; background:linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; font-size:clamp(19px, 1.9vw, 28px); font-weight:500; letter-spacing:-.035em; overflow-wrap:anywhere; transition:color .3s, background-size .5s var(--sweep); }
+.email-link:hover { color:var(--accent); background-size:0 1px; background-position:100% 100%; }
+.socials { display:flex; flex-wrap:wrap; gap:10px; }
+.contact-title { margin-top:60px; font-size:min(17.5vw, 36svh); line-height:1; letter-spacing:-.08em; margin-left:-.05em; text-wrap:nowrap; }
+.footer-line { display:flex; justify-content:space-between; gap:16px; margin-top:30px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+.footer-line span { display:flex; align-items:center; gap:8px; }
+.footer-line a { margin-block:-12px; padding-block:12px; }
+.footer-line a:hover { color:#fff; }
+
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .contact-section { view-timeline:--contact block; }
+    .contact-portrait { animation:stand-up linear both; animation-timeline:--contact; animation-range:entry 30% entry 100%; }
+  }
+}
+@keyframes stand-up { from { transform:translateY(26%); } }
+
+@media (max-width:1000px) {
+  .contact-portrait { right:-8vw; width:min(100vw, 100svh); }
+}
+@media (max-width:700px) {
+  .contact-section { background:radial-gradient(ellipse 90% 40% at 60% 70%, #6b7177, #3a3d42 52%, #1c1d20 100%) #1c1d20; }
+  .contact-portrait { right:-24vw; bottom:0; width:128vw; }
+  .contact-content { padding-top:64px; }
+  .contact-title { margin-top:74vw; font-size:20vw; }
+  .footer-line { font-size:13px; }
+}
